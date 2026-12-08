@@ -241,7 +241,7 @@ function DiffResult({ diff, incomparable, incomparableReason }: DiffResultProps)
       {/* Truncation warning */}
       {diff.truncated && (
         <div className="px-4 py-2 bg-orange-950/40 border border-orange-900/50 rounded-md text-xs text-orange-400 font-medium">
-          This comparison is partial. Each run was capped at 10,000 events — the displayed diff may not represent the full difference.
+          This comparison is partial. Each run was capped at 10,000 events, so the displayed diff may not represent the full difference.
         </div>
       )}
 

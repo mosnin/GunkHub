@@ -48,7 +48,7 @@ export function FailureSummary({ summary }: FailureSummaryProps) {
       {/* Cannot infer message */}
       {summary.cannotInfer && (
         <p className="text-xs text-neutral-500 mb-2">
-          Cannot infer root cause — the run.failed event has no error message in the payload.
+          Cannot infer root cause: the run.failed event has no error message in the payload.
         </p>
       )}
 

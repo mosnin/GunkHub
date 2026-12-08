@@ -34,13 +34,13 @@ function payloadSummary(event: Event): string {
   if (event.type === 'llm.request') {
     const model = typeof p.model === 'string' ? p.model : ''
     const msgs = Array.isArray(p.messages) ? p.messages.length : 0
-    return model ? `${model} — ${msgs} message${msgs !== 1 ? 's' : ''}` : `${msgs} message${msgs !== 1 ? 's' : ''}`
+    return model ? `${model}, ${msgs} message${msgs !== 1 ? 's' : ''}` : `${msgs} message${msgs !== 1 ? 's' : ''}`
   }
   if (event.type === 'llm.response') {
     const model = typeof p.model === 'string' ? p.model : ''
     const usage = p.usage as Record<string, number> | undefined
     const tokens = usage?.total_tokens
-    return [model, tokens != null ? `${tokens} tokens` : ''].filter(Boolean).join(' — ')
+    return [model, tokens != null ? `${tokens} tokens` : ''].filter(Boolean).join(', ')
   }
   if (event.type === 'tool.call') {
     return typeof p.name === 'string' ? p.name : ''
@@ -57,7 +57,7 @@ function payloadSummary(event: Event): string {
   if (event.type === 'http.response') {
     const status = typeof p.status === 'number' ? String(p.status) : ''
     const ms = typeof p.duration_ms === 'number' ? `${p.duration_ms}ms` : ''
-    return [status, ms].filter(Boolean).join(' — ')
+    return [status, ms].filter(Boolean).join(', ')
   }
   if (event.type === 'run.failed') {
     const err = p.error as Record<string, unknown> | undefined
@@ -217,7 +217,7 @@ export function Timeline({ runId, events, initialNextCursor, loading, isLive = f
               onClick={handleResume}
               className="flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-mono bg-emerald-950 border border-emerald-800 text-emerald-400 hover:text-emerald-300 hover:border-emerald-700 transition-colors duration-100"
             >
-              ↓ {unseenCount} new — resume
+              ↓ {unseenCount} new, resume
             </button>
           )}
           <button
@@ -226,7 +226,7 @@ export function Timeline({ runId, events, initialNextCursor, loading, isLive = f
               'flex items-center gap-1.5 text-xs font-mono transition-colors duration-100',
               followTail ? 'text-neutral-500 hover:text-neutral-400' : 'text-neutral-600 hover:text-neutral-400',
             ].join(' ')}
-            title={followTail ? 'Following tail — click to pause' : 'Tail paused — click to resume'}
+            title={followTail ? 'Following tail. Click to pause.' : 'Tail paused. Click to resume.'}
           >
             <span>{followTail ? 'live' : 'paused'}</span>
           </button>

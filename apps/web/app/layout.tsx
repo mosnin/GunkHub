@@ -10,7 +10,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: {
     default: 'Agent Flight Recorder',
-    template: '%s — Agent Flight Recorder',
+    template: '%s | Agent Flight Recorder',
   },
   description: 'Make agent failures explainable. Capture, replay, and diff every agent run.',
 }
