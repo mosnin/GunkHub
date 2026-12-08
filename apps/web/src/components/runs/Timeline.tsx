@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 
 import type { Event, ListEventsResponse } from '@agent-flight-recorder/contracts'
 
+import { ChevronDown } from '@/components/jiggicons'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { LoadingState } from '@/components/ui/LoadingState'
 
@@ -296,20 +297,14 @@ export function Timeline({ runId, events, initialNextCursor, loading, isLive = f
                     <span className="ml-auto text-xs font-mono text-neutral-600 shrink-0">
                       {new Date(event.timestamp).toISOString().slice(11, 23)}
                     </span>
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
+                    <ChevronDown
+                      size={12}
+                      animate="none"
                       className={[
                         'shrink-0 text-neutral-600 transition-transform duration-100',
                         isExpanded ? 'rotate-180' : '',
                       ].join(' ')}
-                    >
-                      <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    />
                   </button>
 
                   {isExpanded && (

@@ -5,6 +5,7 @@ import { useState } from 'react'
 
 import type { DiffKind, EventDiff, FieldChange, RunDiff } from '@agent-flight-recorder/contracts'
 
+import { ChevronDown } from '@/components/jiggicons'
 import { EmptyState } from '@/components/ui/EmptyState'
 
 interface DiffViewerProps {
@@ -111,16 +112,10 @@ function EventDiffRow({ entry, isFirstDivergence }: EventDiffRowProps) {
               className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors duration-75 flex items-center gap-1"
             >
               {expanded ? 'hide' : `${changes.length} changes`}
-              <svg
-                width="10"
-                height="10"
-                viewBox="0 0 10 10"
-                fill="none"
-                aria-hidden="true"
+              <ChevronDown
+                size={10}
                 className={['transition-transform duration-75', expanded ? 'rotate-180' : ''].join(' ')}
-              >
-                <path d="M1 3l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              />
             </button>
           )}
         </div>

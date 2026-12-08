@@ -6,6 +6,7 @@ import { useState, useTransition } from 'react'
 import type { VerificationStatus } from '@/lib/services/projection_verify'
 import type { Run } from '@agent-flight-recorder/contracts'
 
+import { Checkmark, Dismiss } from '@/components/jiggicons'
 import { IntegrityBadge } from '@/components/runs/IntegrityBadge'
 import { Badge } from '@/components/ui/Badge'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -220,7 +221,7 @@ export function SelectableRunList({
                         {truncateId(run.id, 12)}
                       </Link>
                       {wasSucceeded && (
-                        <span className="text-emerald-600 text-xs" aria-label="re-verified">✓</span>
+                        <Checkmark size={12} animate="none" title="re-verified" className="text-emerald-600" />
                       )}
                       {wasFailed && (
                         <span
@@ -228,7 +229,7 @@ export function SelectableRunList({
                           aria-label="re-verify failed"
                           title={bulkResult?.errors[run.id]}
                         >
-                          ✗
+                          <Dismiss size={12} animate="none" />
                         </span>
                       )}
                     </span>

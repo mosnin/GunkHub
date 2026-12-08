@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 
 import type { FailureSummary, ReplayFrame, ReplayProjection } from '@agent-flight-recorder/contracts'
 
+import { ChevronLeft, ChevronRight } from '@/components/jiggicons'
 import { EmptyState } from '@/components/ui/EmptyState'
 
 interface ReplayViewerProps {
@@ -166,9 +167,7 @@ export function ReplayViewer({ projection, failureSummary: _failureSummary }: Re
           aria-label="Previous frame"
           className="w-8 h-8 rounded bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-400 hover:text-neutral-200 hover:bg-neutral-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors duration-75"
         >
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M8 2L4 6l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <ChevronLeft size={12} />
         </button>
         <button
           onClick={goNext}
@@ -176,9 +175,7 @@ export function ReplayViewer({ projection, failureSummary: _failureSummary }: Re
           aria-label="Next frame"
           className="w-8 h-8 rounded bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-400 hover:text-neutral-200 hover:bg-neutral-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors duration-75"
         >
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M4 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <ChevronRight size={12} />
         </button>
 
         <span className="text-xs font-mono text-neutral-400">
