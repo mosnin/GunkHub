@@ -3,6 +3,7 @@ import { ClerkProvider } from '@clerk/nextjs'
 import { Providers } from './providers'
 import './globals.css'
 import './agent-orb.css'
+import './preloader.css'
 
 import type { Metadata } from 'next'
 

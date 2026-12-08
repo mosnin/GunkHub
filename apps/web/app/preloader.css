@@ -1,0 +1,195 @@
+/*
+ * Post-sign-in preloader. Load globally.
+ *
+ * Map these to the product's tokens (defaults try common token names, then
+ * the system colours):
+ *   --pl-bg     the opaque app background the overlay paints
+ *   --pl-fg     the "Admetos" colour
+ *   --pl-muted  the "by" colour
+ *
+ * The composition is a stack, centred as a group:
+ *
+ *        [ product mark ]   64 px (56 px on a phone)
+ *              gap          20 px (18 px)
+ *       by (•) Admetos      15 px, the Admetos mark at text height
+ *
+ * While the product mark plays alone it sits lowered by half the lockup's
+ * height (gap + line), so it is centred on its own; once stacked, the visible
+ * group (not its first element) is centred. It then eases up into its
+ * slot and scales to 0.92 while "by Admetos" fades in below. The lockup's
+ * space is reserved from the first frame, so the two can never overlap: the
+ * mark's lowest edge (lowered) is still above the lockup's top edge. Both
+ * leave together with the overlay's own fade.
+ */
+
+.pl {
+  --pl-logo-h: 64px;
+  --pl-gap: 20px;
+  --pl-line: 15px;
+  --pl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000; /* above everything the shell renders, including toasts */
+  display: grid;
+  place-items: center;
+  background: var(--pl-bg, var(--background, Canvas));
+  color: var(--pl-fg, var(--foreground, CanvasText));
+  opacity: 1;
+  transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  contain: strict;
+}
+
+@media (max-width: 640px) {
+  .pl {
+    --pl-logo-h: 56px;
+    --pl-gap: 18px;
+  }
+}
+
+.pl[data-phase="out"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pl-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pl-gap);
+  /* the mark rests at 0.92, so its visible top sits 0.04 of its height inside its box:
+     lift the stack by half of that so the visible group is centred, not the boxes */
+  translate: 0 calc(var(--pl-logo-h) * -0.02);
+}
+
+/* ---- 1. the product mark: settles in alone, colour moves through it ---- */
+
+.pl-logo {
+  position: relative;
+  flex: none;
+  width: calc(var(--pl-logo-h) * var(--pl-logo-aspect, 1));
+  height: var(--pl-logo-h);
+  overflow: hidden;
+  -webkit-mask: var(--pl-logo-mask) center / contain no-repeat;
+  mask: var(--pl-logo-mask) center / contain no-repeat;
+  /* translate and scale place it; the settle animation owns transform, opacity and filter */
+  translate: 0 calc((var(--pl-gap) + var(--pl-line)) / 2 + var(--pl-logo-h) * 0.02);
+  scale: 1;
+  animation: pl-settle 760ms var(--pl-ease) backwards;
+  transition:
+    translate 700ms var(--pl-ease),
+    scale 700ms var(--pl-ease);
+}
+
+.pl-logo-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 400%;
+  background: var(--pl-sweep);
+  animation: pl-sweep 1100ms cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+
+/* ---- 2. "by Admetos" arrives below it ---- */
+
+.pl-lockup {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  height: var(--pl-line);
+  font-size: var(--pl-line);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 500ms cubic-bezier(0.4, 0, 0.2, 1) 160ms,
+    translate 600ms var(--pl-ease) 160ms;
+}
+
+.pl-by {
+  color: var(--pl-muted, var(--muted-foreground, GrayText));
+  font-weight: 400;
+}
+
+/* The real Admetos mark (admetos-mark-96.png), circularly clipped as on the Admetos sites. */
+.pl-mark {
+  flex: none;
+  display: block;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.pl:is([data-phase="lockup"], [data-phase="hold"], [data-phase="out"]) .pl-logo {
+  translate: 0 0;
+  scale: 0.92;
+}
+
+.pl:is([data-phase="lockup"], [data-phase="hold"], [data-phase="out"]) .pl-lockup {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---- hold: the dashboard is not ready yet, "by Admetos" breathes slowly ---- */
+
+.pl[data-phase="hold"] .pl-lockup {
+  animation: pl-breathe 2.6s ease-in-out 200ms infinite;
+}
+
+@keyframes pl-settle {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes pl-sweep {
+  from { transform: translateX(0); }
+  to { transform: translateX(-75%); }
+}
+
+@keyframes pl-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.62; }
+}
+
+/* ---- reduced motion: the final stack, static, then one 300 ms fade ---- */
+
+.pl[data-reduced] {
+  transition-duration: 300ms;
+}
+
+.pl[data-reduced] .pl-logo {
+  animation: none;
+  transition: none;
+  translate: 0 0;
+  scale: 0.92;
+  background: var(--pl-rest);
+}
+
+.pl[data-reduced] .pl-logo-fill {
+  display: none;
+}
+
+.pl[data-reduced] .pl-lockup {
+  animation: none;
+  transition: none;
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl *,
+  .pl {
+    animation: none !important;
+  }
+}
