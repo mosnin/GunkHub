@@ -100,7 +100,7 @@ export default async function DashboardPage() {
 
                 {failedVerifications.length === 0 ? (
                   <div className="flex items-center gap-2 px-3 py-2.5 rounded-md border border-neutral-800 text-xs text-neutral-600 font-mono">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-800 shrink-0" aria-hidden="true" />
+
                     No recent verification issues
                   </div>
                 ) : (

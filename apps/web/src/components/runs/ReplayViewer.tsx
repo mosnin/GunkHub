@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 
 import type { FailureSummary, ReplayFrame, ReplayProjection } from '@agent-flight-recorder/contracts'
 
+import { ChevronLeft, ChevronRight } from '@/components/jiggicons'
 import { EmptyState } from '@/components/ui/EmptyState'
 
 interface ReplayViewerProps {
@@ -22,20 +23,6 @@ function actorBorderClass(frame: ReplayFrame): string {
     case 'memory':    return 'border-l-pink-600'
     case 'retrieval': return 'border-l-cyan-600'
     default:          return 'border-l-neutral-600'
-  }
-}
-
-// Actor → dot color for the frame list
-function actorDotClass(frame: ReplayFrame): string {
-  if (frame.status === 'error') return 'bg-red-600'
-  switch (frame.actor) {
-    case 'llm':       return 'bg-violet-600'
-    case 'tool':      return 'bg-amber-600'
-    case 'system':    return 'bg-emerald-600'
-    case 'http':      return 'bg-sky-600'
-    case 'memory':    return 'bg-pink-600'
-    case 'retrieval': return 'bg-cyan-600'
-    default:          return 'bg-neutral-600'
   }
 }
 
@@ -65,13 +52,7 @@ function FrameRow({ frame, isActive, onClick }: FrameRowProps) {
           : 'bg-transparent hover:bg-neutral-900',
       ].join(' ')}
     >
-      <span
-        className={[
-          'mt-1 shrink-0 w-1.5 h-1.5 rounded-full',
-          actorDotClass(frame),
-        ].join(' ')}
-        aria-hidden="true"
-      />
+
       <span className="flex-1 min-w-0">
         <span
           className={[
@@ -166,9 +147,7 @@ export function ReplayViewer({ projection, failureSummary: _failureSummary }: Re
           aria-label="Previous frame"
           className="w-8 h-8 rounded bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-400 hover:text-neutral-200 hover:bg-neutral-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors duration-75"
         >
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M8 2L4 6l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <ChevronLeft size={12} />
         </button>
         <button
           onClick={goNext}
@@ -176,9 +155,7 @@ export function ReplayViewer({ projection, failureSummary: _failureSummary }: Re
           aria-label="Next frame"
           className="w-8 h-8 rounded bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-400 hover:text-neutral-200 hover:bg-neutral-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors duration-75"
         >
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M4 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <ChevronRight size={12} />
         </button>
 
         <span className="text-xs font-mono text-neutral-400">

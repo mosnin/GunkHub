@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 
 import type { Artifact } from '@agent-flight-recorder/contracts'
 
+import { Download } from '@/components/jiggicons'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { LoadingState } from '@/components/ui/LoadingState'
 
@@ -198,22 +199,7 @@ export function ArtifactList({ artifacts, loading }: ArtifactListProps) {
                           onClick={() => { void handleDownload(artifact) }}
                           className="inline-flex items-center justify-center w-7 h-7 rounded text-neutral-500 hover:text-neutral-200 hover:bg-neutral-800 transition-colors duration-75 disabled:opacity-40 disabled:cursor-not-allowed"
                         >
-                          <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 14 14"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                            aria-hidden="true"
-                          >
-                            <path
-                              d="M7 1v8M4 6l3 3 3-3M2 11h10"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
+                          <Download size={14} />
                           <span className="sr-only">Download</span>
                         </button>
                       )}

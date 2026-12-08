@@ -67,3 +67,7 @@ Thumbs.db
 *.pem
 .vercel/
 .netlify/
+
+# Jiggicons: built by scripts/sync-jiggicons.mjs from jiggicons.icons.json. The paid
+# drawings are licensed to the key holder and must never be committed here.
+apps/web/src/components/jiggicons/

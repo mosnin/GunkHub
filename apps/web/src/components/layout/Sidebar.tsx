@@ -4,75 +4,24 @@ import { UserButton } from '@clerk/nextjs'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
+import type { JiggiconComponent } from 'jiggicons-react'
+
+import { Cpu, Folder, Grid, LayoutColumnTwo, Play, Settings } from '@/components/jiggicons'
 import { cn } from '@/lib/utils'
 
 interface NavItem {
   label: string
   href: string
-  icon: React.ReactNode
-}
-
-function GridIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  )
-}
-
-function FolderIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M2 4.5A1.5 1.5 0 013.5 3H6l1.5 2H12.5A1.5 1.5 0 0114 6.5v5a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 012 11.5v-7z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-function CpuIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="4" y="4" width="8" height="8" rx="1" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M6 4V2M8 4V2M10 4V2M6 14v-2M8 14v-2M10 14v-2M4 6H2M4 8H2M4 10H2M14 6h-2M14 8h-2M14 10h-2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-function PlayIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M4 3.5l9 4.5-9 4.5V3.5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-function ColumnsIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="2" y="2" width="5" height="12" rx="1" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="9" y="2" width="5" height="12" rx="1" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  )
-}
-
-function GearIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="8" cy="8" r="2.5" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  )
+  icon: JiggiconComponent
 }
 
 const navItems: NavItem[] = [
-  { label: 'Dashboard', href: '/dashboard', icon: <GridIcon /> },
-  { label: 'Projects', href: '/projects', icon: <FolderIcon /> },
-  { label: 'Agents', href: '/agents', icon: <CpuIcon /> },
-  { label: 'Runs', href: '/runs', icon: <PlayIcon /> },
-  { label: 'Compare', href: '/diff', icon: <ColumnsIcon /> },
-  { label: 'Settings', href: '/settings', icon: <GearIcon /> },
+  { label: 'Dashboard', href: '/dashboard', icon: Grid },
+  { label: 'Projects', href: '/projects', icon: Folder },
+  { label: 'Agents', href: '/agents', icon: Cpu },
+  { label: 'Runs', href: '/runs', icon: Play },
+  { label: 'Compare', href: '/diff', icon: LayoutColumnTwo },
+  { label: 'Settings', href: '/settings', icon: Settings },
 ]
 
 export function Sidebar() {
@@ -103,7 +52,7 @@ export function Sidebar() {
                   : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900/50'
               )}
             >
-              <span className="shrink-0">{item.icon}</span>
+              <item.icon size={16} variant={isActive ? 'solid' : 'outline'} className="shrink-0" />
               <span>{item.label}</span>
             </Link>
           )

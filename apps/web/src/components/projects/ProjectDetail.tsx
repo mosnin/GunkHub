@@ -6,6 +6,7 @@ import { useState } from 'react'
 
 import type { Agent, Project } from '@agent-flight-recorder/contracts'
 
+import { AgentOrb, orbSeed } from '@/components/agent-orb/AgentOrb'
 import { CreateAgentModal } from '@/components/projects/CreateAgentModal'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -122,6 +123,7 @@ export function ProjectDetail({ project, agents }: ProjectDetailProps) {
                     className="cursor-pointer hover:bg-neutral-900/60 transition-colors"
                   >
                     <td className="px-4 py-3 text-sm text-neutral-200 font-medium">
+                      <AgentOrb seed={orbSeed(a)} size={24} className="mr-2.5" />
                       {a.name}
                       {a.description && (
                         <span className="ml-2 text-xs text-neutral-600 font-normal">

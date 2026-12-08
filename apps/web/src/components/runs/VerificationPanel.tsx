@@ -37,7 +37,7 @@ function CheckPill({ label, ran, passed }: CheckPillProps) {
   if (!ran) {
     return (
       <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono text-neutral-700 border border-neutral-800">
-        <span className="w-1.5 h-1.5 rounded-full bg-neutral-800" aria-hidden="true" />
+
         {label}
         <span className="text-neutral-800">skipped</span>
       </span>
@@ -46,14 +46,14 @@ function CheckPill({ label, ran, passed }: CheckPillProps) {
   if (passed) {
     return (
       <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono text-neutral-500 border border-neutral-800">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" aria-hidden="true" />
+
         {label}
       </span>
     )
   }
   return (
     <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono text-red-500 border border-red-900">
-      <span className="w-1.5 h-1.5 rounded-full bg-red-700" aria-hidden="true" />
+
       {label}
       <span className="text-red-700">failed</span>
     </span>

@@ -20,7 +20,7 @@ export function IntegrityBadge({ status }: IntegrityBadgeProps) {
         className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono text-neutral-600 border border-neutral-800"
         title="Projection integrity not yet verified"
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-neutral-700" aria-hidden="true" />
+
         unverified
       </span>
     )
@@ -35,7 +35,7 @@ export function IntegrityBadge({ status }: IntegrityBadgeProps) {
         className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono text-red-500 border border-red-900"
         title={`Integrity check failed ${when}: ${title}`}
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-red-600" aria-hidden="true" />
+
         failed
       </span>
     )
@@ -48,7 +48,7 @@ export function IntegrityBadge({ status }: IntegrityBadgeProps) {
         className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono text-emerald-700 border border-emerald-900"
         title={`Full derivation verified ${when}: ${title}`}
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+
         verified
       </span>
     )
@@ -60,7 +60,7 @@ export function IntegrityBadge({ status }: IntegrityBadgeProps) {
       className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono text-sky-700 border border-sky-900"
       title={`Sequence-only verified ${when} (partial — full derivation not run): ${title}`}
     >
-      <span className="w-1.5 h-1.5 rounded-full bg-sky-700" aria-hidden="true" />
+
       partial
     </span>
   )

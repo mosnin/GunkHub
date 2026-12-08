@@ -1,3 +1,5 @@
+import { Warning } from '@/components/jiggicons'
+
 interface ErrorStateProps {
   title: string
   message?: string
@@ -8,28 +10,7 @@ export function ErrorState({ title, message, retry }: ErrorStateProps) {
   return (
     <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
       <div className="w-10 h-10 rounded-full bg-destructive-900 border border-destructive-700 flex items-center justify-center mb-4">
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-          className="text-destructive-400"
-        >
-          <path
-            d="M8 5v3.5M8 10.5v.5"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M6.68 2.5L1.5 11a1.5 1.5 0 001.32 2.25h10.36A1.5 1.5 0 0014.5 11L9.32 2.5a1.5 1.5 0 00-2.64 0z"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <Warning size={16} animate="none" className="text-destructive-400" />
       </div>
       <h3 className="text-sm font-semibold text-neutral-300">{title}</h3>
       {message && (

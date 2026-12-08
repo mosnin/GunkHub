@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react'
 
 import type { Comment } from '@agent-flight-recorder/contracts'
 
+import { ChevronRight } from '@/components/jiggicons'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { createCommentAction, resolveCommentAction } from '@/lib/actions/comments'
 
@@ -186,16 +187,10 @@ export function CommentThread({
             onClick={() => setShowResolved((v) => !v)}
             className="flex items-center gap-1.5 text-xs text-neutral-500 hover:text-neutral-300 transition-colors duration-100 self-start"
           >
-            <svg
-              width="10"
-              height="10"
-              viewBox="0 0 10 10"
-              fill="none"
-              aria-hidden="true"
+            <ChevronRight
+              size={10}
               className={['transition-transform duration-100', showResolved ? 'rotate-90' : ''].join(' ')}
-            >
-              <path d="M3 2l4 3-4 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            />
             {showResolved ? 'Hide' : 'Show'} {resolved.length} resolved
           </button>
           {showResolved &&

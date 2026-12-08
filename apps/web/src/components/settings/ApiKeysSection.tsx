@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import { Dismiss, Warning } from '@/components/jiggicons'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { CodeBlock } from '@/components/ui/CodeBlock'
@@ -58,18 +59,13 @@ function NewKeyModal({ result, onClose }: { result: GenerateResult; onClose: () 
             aria-label="Close"
             className="text-neutral-600 hover:text-neutral-400 transition-colors duration-100"
           >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
+            <Dismiss size={16} />
           </button>
         </div>
 
         <div className="px-5 py-4 flex flex-col gap-4">
           <div className="flex items-start gap-2 bg-amber-950/50 border border-amber-800 rounded-md px-3 py-2.5">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="text-amber-400 shrink-0 mt-0.5">
-              <path d="M8 5v3.5M8 10.5v.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              <path d="M6.68 2.5L1.5 11a1.5 1.5 0 001.32 2.25h10.36A1.5 1.5 0 0014.5 11L9.32 2.5a1.5 1.5 0 00-2.64 0z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-            </svg>
+            <Warning size={14} animate="none" className="text-amber-400 shrink-0 mt-0.5" />
             <p className="text-xs text-amber-300 leading-relaxed">
               This key is shown <strong>only once</strong>. Copy it now and store it securely. You cannot retrieve it again.
             </p>

@@ -130,7 +130,7 @@ export function RunList({ runs, loading, agentVersionLabels = {}, verificationSt
                     className="text-neutral-400 text-xs font-mono hover:text-neutral-300 transition-colors duration-100"
                     tabIndex={-1}
                   >
-                    {run.endedAt ? formatDuration(run.endedAt - run.startedAt) : '—'}
+                    {run.endedAt ? formatDuration(run.endedAt - run.startedAt) : 'None'}
                   </Link>
                 </td>
                 <td className="px-4 py-3">

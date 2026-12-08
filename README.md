@@ -1,5 +1,13 @@
 # Agent Flight Recorder
 
+> **This product now lives in Symbolic** ([mosnin/symbolic](https://github.com/mosnin/symbolic)),
+> where it is the Flight Recorder service, publicly named Recordings. Agents record runs with
+> `FlightRecorder` from `@symbolic/sdk`, the rules live in `services/flight-recorder`, runs are
+> stored in Symbolic's run graph and evidence ledger, and the trace, replay and diff screens are
+> at `/recordings` in the Symbolic console. The same invariants hold there: append only events,
+> contiguous sequence numbers, payloads over 10 KB stored with a SHA-256 checksum, and replay and
+> diff derived on read. New work goes to Symbolic; this repository is kept for reference.
+
 Agent Flight Recorder is an agent execution debugging and replay platform. It records every
 event that occurs during an AI agent's run — LLM calls, tool invocations, memory reads and
 writes, handoffs, errors — and stores them as an immutable event graph. Engineers can then

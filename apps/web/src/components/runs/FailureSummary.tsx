@@ -1,5 +1,7 @@
 import type { FailureSummary as FailureSummaryType } from '@agent-flight-recorder/contracts'
 
+import { DismissCircle, Warning } from '@/components/jiggicons'
+
 interface FailureSummaryProps {
   summary: FailureSummaryType
 }
@@ -28,22 +30,9 @@ export function FailureSummary({ summary }: FailureSummaryProps) {
       <div className="flex items-center gap-2 mb-2">
         <span aria-hidden="true" className={isFailed ? 'text-red-500' : 'text-amber-500'}>
           {isFailed ? (
-            // X icon
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <circle cx="7" cy="7" r="6" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M5 5l4 4M9 5l-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
+            <DismissCircle size={14} animate="none" />
           ) : (
-            // Warning icon
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path
-                d="M5.98 2.2L1.2 10a1.2 1.2 0 001.02 1.8h9.56A1.2 1.2 0 0012.8 10L8.02 2.2a1.2 1.2 0 00-2.04 0z"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinejoin="round"
-              />
-              <path d="M7 5.5v2.5M7 9.5v.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
+            <Warning size={14} animate="none" />
           )}
         </span>
         <span
@@ -59,7 +48,7 @@ export function FailureSummary({ summary }: FailureSummaryProps) {
       {/* Cannot infer message */}
       {summary.cannotInfer && (
         <p className="text-xs text-neutral-500 mb-2">
-          Cannot infer root cause — the run.failed event has no error message in the payload.
+          Cannot infer root cause: the run.failed event has no error message in the payload.
         </p>
       )}
 

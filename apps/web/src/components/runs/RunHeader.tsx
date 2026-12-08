@@ -5,6 +5,7 @@ import { useState, useTransition, useEffect } from 'react'
 import type { VerificationStatus } from '@/lib/services/projection_verify'
 import type { RunStatus, GetRunResponse } from '@agent-flight-recorder/contracts'
 
+import { Checkmark, Copy, Dismiss, Edit } from '@/components/jiggicons'
 import { IntegrityBadge } from '@/components/runs/IntegrityBadge'
 import { Badge } from '@/components/ui/Badge'
 import { updateRunTagsAction } from '@/lib/actions/runs'
@@ -42,16 +43,10 @@ function CopyButton({ value }: { value: string }) {
       className="ml-1 inline-flex items-center justify-center w-5 h-5 rounded text-neutral-600 hover:text-neutral-400 hover:bg-neutral-800 transition-colors duration-100 shrink-0"
     >
       {copied ? (
-        /* Checkmark icon */
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M2 6l3 3 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        /* Mounts only when the copy lands, so playing on mount plays on that state change. */
+        <Checkmark size={12} animate="mount" />
       ) : (
-        /* Copy icon */
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="4" y="4" width="6" height="7" rx="1" stroke="currentColor" strokeWidth="1.2" />
-          <path d="M2 8V2a1 1 0 011-1h5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-        </svg>
+        <Copy size={12} />
       )}
     </button>
   )
@@ -151,7 +146,7 @@ export function RunHeader({ runId, status, agentName, agentVersionLabel, started
         )}
         {isLive && liveStatus === 'running' && (
           <span className="flex items-center gap-1 text-xs font-mono text-neutral-600">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+
             live
           </span>
         )}
@@ -196,7 +191,7 @@ export function RunHeader({ runId, status, agentName, agentVersionLabel, started
                   className="text-neutral-600 hover:text-neutral-300 transition-colors"
                   aria-label={`Remove tag ${tag}`}
                 >
-                  ×
+                  <Dismiss size={10} />
                 </button>
               </span>
             ))}
@@ -265,22 +260,7 @@ export function RunHeader({ runId, status, agentName, agentVersionLabel, started
               aria-label="Edit tags"
               title="Edit tags"
             >
-              <svg
-                width="10"
-                height="10"
-                viewBox="0 0 10 10"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M7 1L9 3L3 9H1V7L7 1Z"
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <Edit size={10} />
               {savedTags.length === 0 ? 'Add tags' : 'Edit'}
             </button>
           </>

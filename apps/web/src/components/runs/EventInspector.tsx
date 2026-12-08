@@ -364,7 +364,7 @@ function EventInspectorInner({
                   onClick={onResume}
                   className="flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-mono bg-emerald-950 border border-emerald-800 text-emerald-400 hover:text-emerald-300 hover:border-emerald-700 transition-colors duration-100"
                 >
-                  ↓ {unseenCount} new — resume
+                  ↓ {unseenCount} new, resume
                 </button>
               )}
               <button
@@ -373,11 +373,8 @@ function EventInspectorInner({
                   'flex items-center gap-1 text-xs font-mono transition-colors duration-100',
                   followTail ? 'text-neutral-600 hover:text-neutral-400' : 'text-neutral-600 hover:text-neutral-400',
                 ].join(' ')}
-                title={followTail ? 'Following tail — click to pause' : 'Tail paused — click to resume'}
+                title={followTail ? 'Following tail. Click to pause.' : 'Tail paused. Click to resume.'}
               >
-                {followTail && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
-                )}
                 <span>{followTail ? 'live' : 'paused'}</span>
               </button>
             </div>

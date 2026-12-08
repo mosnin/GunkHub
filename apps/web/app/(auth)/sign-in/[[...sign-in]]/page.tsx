@@ -10,6 +10,7 @@ export default function SignInPage() {
           </span>
         </div>
         <SignIn
+          forceRedirectUrl="/api/auth/signed-in"
           appearance={{
             variables: {
               colorBackground: '#171717',

@@ -3,6 +3,16 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Brand stops for the post-sign-in preloader's sweep, and its surface. */
+    --brand-1: theme('colors.primary.500');
+    --brand-2: theme('colors.primary.300');
+    --brand-3: theme('colors.primary.700');
+    --pl-bg: theme('colors.neutral.950');
+    --pl-fg: theme('colors.neutral.100');
+    --pl-muted: theme('colors.neutral.500');
+  }
+
   * {
     box-sizing: border-box;
   }
