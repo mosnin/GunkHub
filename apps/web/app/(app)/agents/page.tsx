@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { Agent } from '@agent-flight-recorder/contracts'
 import type { Metadata } from 'next'
 
+import { AgentOrb, orbSeed } from '@/components/agent-orb/AgentOrb'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ErrorState } from '@/components/ui/ErrorState'
@@ -69,8 +70,9 @@ export default async function AgentsPage() {
                     <td className="px-4 py-3">
                       <Link
                         href={`/agents/${a.id}`}
-                        className="text-sm text-neutral-200 font-medium hover:text-white transition-colors"
+                        className="inline-flex items-center gap-2.5 text-sm text-neutral-200 font-medium hover:text-white transition-colors"
                       >
+                        <AgentOrb seed={orbSeed(a)} size={24} />
                         {a.name}
                       </Link>
                     </td>

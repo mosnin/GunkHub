@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import type { Agent, AgentVersion } from '@agent-flight-recorder/contracts'
 import type { Metadata } from 'next'
 
+import { AgentOrb, orbSeed } from '@/components/agent-orb/AgentOrb'
 import { VersionSection } from '@/components/agents/VersionSection'
 import { Card } from '@/components/ui/Card'
 import { CodeBlock } from '@/components/ui/CodeBlock'
@@ -109,7 +110,10 @@ export default async function AgentPage({ params }: Props) {
       {/* Header */}
       <div className="flex items-start justify-between mb-6">
         <div>
-          <h1 className="text-lg font-semibold text-neutral-100">{agent.name}</h1>
+          <div className="flex items-center gap-3">
+            <AgentOrb seed={orbSeed(agent)} size={40} idleBlink />
+            <h1 className="text-lg font-semibold text-neutral-100">{agent.name}</h1>
+          </div>
           <div className="flex items-center gap-2 mt-1">
             <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono bg-neutral-900 border border-neutral-800 text-neutral-400">
               {agent.slug}
