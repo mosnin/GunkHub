@@ -125,6 +125,7 @@ Every UI decision must reflect this.
   amounts of whitespace that force unnecessary scrolling.
 - **Clear loading, empty, and error states on every page.** Every data-dependent view
   must handle all three states explicitly. No blank screens, no silent failures.
+- **No dots.** The only acceptable dot shows whether a human is online, plus when they were last online. No status, unread, live, recording, bullet or decorative dots and no ping or radar animations: use a word, a count, or nothing. `tests/unit/no-dots.test.ts` enforces it.
 - **No decorative noise.** No gradient blobs, no hero illustrations, no stock iconography
   that doesn't carry semantic meaning.
 - **Build for the engineer's flow state.** Keyboard navigation, copyable values,

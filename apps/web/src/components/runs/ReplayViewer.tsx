@@ -26,20 +26,6 @@ function actorBorderClass(frame: ReplayFrame): string {
   }
 }
 
-// Actor → dot color for the frame list
-function actorDotClass(frame: ReplayFrame): string {
-  if (frame.status === 'error') return 'bg-red-600'
-  switch (frame.actor) {
-    case 'llm':       return 'bg-violet-600'
-    case 'tool':      return 'bg-amber-600'
-    case 'system':    return 'bg-emerald-600'
-    case 'http':      return 'bg-sky-600'
-    case 'memory':    return 'bg-pink-600'
-    case 'retrieval': return 'bg-cyan-600'
-    default:          return 'bg-neutral-600'
-  }
-}
-
 function formatElapsed(ms: number): string {
   if (ms < 1000) return `+${ms}ms`
   return `+${(ms / 1000).toFixed(2)}s`
@@ -66,13 +52,7 @@ function FrameRow({ frame, isActive, onClick }: FrameRowProps) {
           : 'bg-transparent hover:bg-neutral-900',
       ].join(' ')}
     >
-      <span
-        className={[
-          'mt-1 shrink-0 w-1.5 h-1.5 rounded-full',
-          actorDotClass(frame),
-        ].join(' ')}
-        aria-hidden="true"
-      />
+
       <span className="flex-1 min-w-0">
         <span
           className={[

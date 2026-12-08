@@ -228,9 +228,6 @@ export function Timeline({ runId, events, initialNextCursor, loading, isLive = f
             ].join(' ')}
             title={followTail ? 'Following tail — click to pause' : 'Tail paused — click to resume'}
           >
-            {followTail && (
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
-            )}
             <span>{followTail ? 'live' : 'paused'}</span>
           </button>
         </div>
