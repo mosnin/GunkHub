@@ -1,7 +1,9 @@
-// Organization is created via Clerk webhook, not directly by users
+// Organization is created via Clerk webhook, not directly by users. The writes
+// here take no Clerk JWT, so each requires the server key (helpers/serverKey.ts).
 
 import { query, mutation } from "convex/server";
 import { v } from "convex/values";
+import { requireServerKey } from "./helpers/serverKey.js";
 
 /**
  * Look up an organization by its Clerk org ID.
@@ -30,11 +32,13 @@ export const getOrganization = query({
  */
 export const upsertOrganization = mutation({
   args: {
+    serverKey: v.string(),
     clerkOrgId: v.string(),
     name: v.string(),
     slug: v.string(),
   },
-  handler: async (ctx, args) => {
+  handler: async (ctx, { serverKey, ...args }) => {
+    requireServerKey(serverKey);
     const now = Date.now();
 
     const existing = await ctx.db
@@ -76,6 +80,7 @@ export const upsertOrganization = mutation({
  */
 export const createOrganization = mutation({
   args: {
+    serverKey: v.string(),
     clerkOrgId: v.string(),
     name: v.string(),
     slug: v.string(),
@@ -87,7 +92,8 @@ export const createOrganization = mutation({
       ),
     ),
   },
-  handler: async (ctx, args) => {
+  handler: async (ctx, { serverKey, ...args }) => {
+    requireServerKey(serverKey);
     // Idempotency guard: if the org already exists return it as-is
     const existing = await ctx.db
       .query("organizations")
@@ -125,10 +131,12 @@ export const createOrganization = mutation({
  * is updated if it changed. If the membership does not exist, it is created.
  *
  * Does NOT use Clerk JWT auth — the caller (Next.js webhook route) is authenticated
- * via Svix signature verification, not a Clerk session.
+ * via Svix signature verification, not a Clerk session, and proves it is that
+ * route with the server key.
  */
 export const upsertMembership = mutation({
   args: {
+    serverKey: v.string(),
     clerkUserId: v.string(),
     clerkOrgId: v.string(),
     role: v.union(
@@ -137,7 +145,8 @@ export const upsertMembership = mutation({
       v.literal("viewer"),
     ),
   },
-  handler: async (ctx, args) => {
+  handler: async (ctx, { serverKey, ...args }) => {
+    requireServerKey(serverKey);
     // Resolve the org record
     const org = await ctx.db
       .query("organizations")
