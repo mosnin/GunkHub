@@ -5,6 +5,9 @@ export const env = {
   // Server-only — never sent to the browser
   CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY ?? '',
   CLERK_WEBHOOK_SECRET: process.env.CLERK_WEBHOOK_SECRET ?? '',
+  // Sent with the organization and membership writes the Clerk webhook makes;
+  // must equal CONVEX_SERVER_KEY on the Convex deployment (convex/helpers/serverKey.ts).
+  CONVEX_SERVER_KEY: process.env.CONVEX_SERVER_KEY ?? '',
   // Blob storage — optional for local dev; required in production for large payload externalization.
   // When unset, the StubBlobStorageAdapter is used (in-memory, data lost on restart).
   // See .env.example for setup instructions.

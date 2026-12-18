@@ -4,7 +4,7 @@
 // Does NOT call buildReplayProjection (not importable from Convex actions).
 // See ADR-0020 for scope and cadence.
 
-import { action, internalMutation, internalQuery, query } from "convex/server";
+import { action, internalAction, internalMutation, internalQuery, query } from "convex/server";
 import { v } from "convex/values";
 import { requireOrgMembership } from "./auth.js";
 
@@ -201,7 +201,7 @@ export const _upsertVerificationResult = internalMutation({
  * Graceful degradation: if the web route is unreachable or unconfigured, the
  * result is stored as a sequence-only record (checksRan absent).
  */
-export const verifyRecentRuns = action({
+export const verifyRecentRuns = internalAction({
   args: {},
   handler: async (ctx): Promise<{ checked: number; passed: number; failed: number }> => {
     const WINDOW_MS = 48 * 60 * 60 * 1000;
